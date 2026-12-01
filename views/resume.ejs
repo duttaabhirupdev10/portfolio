@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= meta.resumeTitle %></title>
+  <link rel="stylesheet" href="/css/resume.css">
+</head>
+<body>
+
+  <div class="action-bar no-print">
+    <a href="/" class="btn btn-secondary">← Back to Portfolio</a>
+    <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <main class="resume-container">
+    <!-- Header -->
+    <header>
+      <h1><%= hero.firstName %> <%= hero.lastName %></h1>
+      <div class="contact-links">
+        <span class="contact-item">📞 <%= resume.phoneDisplay %></span>
+        <span>•</span>
+        <% const emailItem = contact.items.find(i => i.type === 'email'); %>
+        <span class="contact-item">✉️ <a href="<%= emailItem.href %>"><%= emailItem.value %></a></span>
+        <span>•</span>
+        <% const linkedinItem = contact.items.find(i => i.type === 'linkedin'); %>
+        <span class="contact-item">🔗 <a href="<%= linkedinItem.href %>" target="_blank" rel="noopener noreferrer"><%= linkedinItem.value %></a></span>
+        <span>•</span>
+        <% const githubItem = contact.items.find(i => i.type === 'github'); %>
+        <span class="contact-item">💻 <a href="<%= githubItem.href %>" target="_blank" rel="noopener noreferrer"><%= githubItem.value %></a></span>
+      </div>
+    </header>
+
+    <!-- Education -->
+    <section>
+      <div class="section-title">Education</div>
+      <% education.items.forEach((edu) => { %>
+        <div class="item-header">
+          <div class="item-title"><%= edu.shortSchool || edu.school %></div>
+          <div class="item-date"><%= edu.year %></div>
+        </div>
+        <div class="item-subtitle"><%= edu.degree %></div>
+      <% }) %>
+    </section>
+
+    <!-- Technical Skills -->
+    <section>
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <% resume.skills.forEach((skill) => { %>
+          <div class="skill-row">
+            <span class="skill-category"><%= skill.category %></span>
+            <span class="skill-list"><%= skill.list %></span>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <div class="section-title">Key Projects</div>
+      <% const campVista = projects.items[0]; %>
+      <article>
+        <div class="item-header">
+          <div class="item-title">
+            <strong><%= campVista.title %></strong> – <%= campVista.subtitle %>
+          </div>
+          <div class="item-date">
+            <a href="<%= campVista.liveUrl %>" target="_blank" rel="noopener noreferrer">Live Demo ↗</a> |
+            <a href="<%= campVista.githubUrl %>" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+          </div>
+        </div>
+        <div class="item-tech-stack">
+          <strong>Technologies:</strong> <%= resume.campVistaDetails.techStack %>
+        </div>
+        <ul class="bullet-points">
+          <% resume.campVistaDetails.bullets.forEach((bullet) => { %>
+            <li><%- bullet %></li>
+          <% }) %>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Core Competencies / Highlights -->
+    <section>
+      <div class="section-title">Development Competencies</div>
+      <ul class="bullet-points">
+        <% resume.competencies.forEach((comp) => { %>
+          <li><strong><%= comp.title %></strong> <%= comp.detail %></li>
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
